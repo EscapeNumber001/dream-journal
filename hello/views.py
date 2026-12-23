@@ -191,11 +191,8 @@ def settings_page(request):
 def applysettings(request):
     secret_sessionvar = None
 
-    enablesecretspassword=request.POST["enablesecretspassword"]
     if ("secretentries" in request.POST):
-        test = authenticate(request, username=request.user.username, password=enablesecretspassword)
-        if test is not None:
-            secret_sessionvar = request.POST["secretentries"]
+        secret_sessionvar = request.POST["secretentries"]
 
     request.session["secretentries"] = "true" if secret_sessionvar else None
 
