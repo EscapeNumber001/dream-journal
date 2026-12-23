@@ -8,6 +8,14 @@
 
   <body>
     {% include 'navbar.html' %}
+    <script>
+      const handler = (event) => {
+        event.preventDefault();
+        event.returnValue = '';
+      };
+      window.addEventListener('beforeunload', handler);
+    </script>
+
     <form action="{% url 'entry_add' %}" method="post">
         <h1>Add entry</h1>
         {% csrf_token %}

@@ -7,6 +7,14 @@
   </head>
   <body> 
     {% include 'navbar.html' %}
+    <script>
+      const handler = (event) => {
+        event.preventDefault();
+        event.returnValue = '';
+      };
+      window.addEventListener('beforeunload', handler);
+    </script>
+
     <h1>Edit entry</h1>
     <form action="{% url 'entry_edit' pk %}" method="post">
         {% csrf_token %}
