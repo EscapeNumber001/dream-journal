@@ -14,13 +14,17 @@
         event.returnValue = '';
       };
       window.addEventListener('beforeunload', handler);
+
+      function unblockPageExit() {
+        window.removeEventListener('beforeunload', handler)
+      }
     </script>
 
     <form action="{% url 'entry_add' %}" method="post">
         <h1>Add entry</h1>
         {% csrf_token %}
         {% include 'entry_addandedit_fields.html' %}
-        <input type="submit">
+        <input type="submit" onclick="unblockPageExit()">
     </form>
   </body>
 </html>
